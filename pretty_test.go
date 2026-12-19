@@ -550,6 +550,19 @@ func TestSpec(t *testing.T) {
 	}
 }
 
+func TestSpecLineCommentEndings(t *testing.T) {
+	for _, newline := range []string{"\n", "\r\n", "\r"} {
+		src := "[1,// note" + newline + "2,]"
+		want := "[1,       " + newline + "2 ]"
+		if got := Spec([]byte(src)); string(got) != want {
+			t.Errorf("Spec(%q) = %q, want %q", src, got, want)
+		}
+		if got := SpecInPlace([]byte(src)); string(got) != want {
+			t.Errorf("SpecInPlace(%q) = %q, want %q", src, got, want)
+		}
+	}
+}
+
 func TestStableSort10(t *testing.T) {
 	expect := `{"key":"abc","key":"bbb","key":"rrr","key":"value","key3":3}`
 	jsons := []string{
